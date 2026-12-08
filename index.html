@@ -1,95 +1,174 @@
 <!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#100d19" />
-  <title>For you, zapallo ♡</title>
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
-    :root{--bg:#100d19;--panel:#191425;--panel2:#211a30;--lav:#c9a9f4;--pink:#f0b9df;--muted:#b7a9c9;--white:#f7efff;--line:#ffffff17}
-    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 18% 10%,#39234d66,transparent 35%),radial-gradient(ellipse at 85% 75%,#38234b55,transparent 34%),var(--bg);color:var(--white);font-family:'DM Sans',sans-serif;overflow-x:hidden}
-    #stars{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}.star{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;opacity:.6;animation:twinkle 3s ease-in-out infinite alternate}@keyframes twinkle{to{opacity:.12;transform:scale(.65)}}
-    .cursor-glow{position:fixed;width:260px;height:260px;border-radius:50%;background:#bd8be51a;filter:blur(35px);pointer-events:none;transform:translate(-50%,-50%);z-index:0}
-    main{position:relative;z-index:1;width:min(920px,92vw);margin:auto;padding:28px 0 70px}.topline{display:flex;justify-content:space-between;align-items:center;color:#cbb9df;font-size:.72rem;letter-spacing:.19em;text-transform:uppercase}.tiny-heart{color:var(--pink);font-size:1.1rem}
-    .progress{display:flex;align-items:center;justify-content:center;gap:9px;margin:28px 0 34px}.progress span{height:4px;width:58px;border-radius:10px;background:#ffffff1c;transition:.4s}.progress span.active{background:linear-gradient(90deg,var(--lav),var(--pink));box-shadow:0 0 14px #c9a9f455}
-    .screen{display:none;animation:arrive .7s cubic-bezier(.2,.75,.25,1) both}.screen.active{display:block}@keyframes arrive{from{opacity:0;transform:translateY(17px)}to{opacity:1;transform:translateY(0)}}
-    .hero{text-align:center;padding:30px 0 20px}.eyebrow{color:var(--pink);font-size:.72rem;letter-spacing:.23em;text-transform:uppercase}.hero h1,.section-title{font-family:'Playfair Display',serif;font-weight:500;letter-spacing:-.035em}.hero h1{font-size:clamp(2.7rem,7vw,5.5rem);line-height:1.08;margin:16px 0 12px}.hero h1 em{color:var(--lav);font-weight:500}.subtitle{color:var(--muted);line-height:1.8;font-size:.98rem;max-width:490px;margin:0 auto}
-    .orb-scene{height:190px;display:grid;place-items:center;position:relative;margin:10px auto 20px}.moon{width:112px;height:112px;border-radius:50%;background:linear-gradient(135deg,#f7dff5,#b99be8 72%);box-shadow:0 0 35px #d6a7f466,0 0 95px #a979d933;position:relative}.moon:after{content:'';position:absolute;width:100px;height:100px;border-radius:50%;background:#21172e;left:28px;top:-13px}.orbit{position:absolute;width:175px;height:175px;border:1px solid #d8b8f333;border-radius:50%;animation:spin 22s linear infinite}.orbit:after{content:'✦';position:absolute;top:15px;right:16px;color:#f5c7eb;font-size:18px}@keyframes spin{to{transform:rotate(360deg)}}
-    .card{background:linear-gradient(145deg,#211a30eF,#171321f2);border:1px solid var(--line);border-radius:25px;padding:clamp(22px,5vw,42px);box-shadow:0 25px 80px #0004;backdrop-filter:blur(12px)}.letter-card{max-width:690px;margin:0 auto}.letter-top{display:flex;justify-content:space-between;align-items:center;color:#c8b5dc;font-size:.75rem;letter-spacing:.13em;text-transform:uppercase}.letter-card h2{font-family:'Playfair Display',serif;font-size:1.85rem;font-weight:500;color:#f3d9ef;margin:30px 0 18px}.letter-card p{color:#d4c8df;line-height:1.95;font-size:.97rem;margin:0 0 15px}.signature{font-family:'Playfair Display',serif;font-style:italic;color:var(--pink);font-size:1.45rem;margin-top:24px}.divider{height:1px;background:linear-gradient(90deg,transparent,#d6b4e655,transparent);margin:25px 0}
-    .btn{border:0;border-radius:999px;padding:14px 23px;background:linear-gradient(110deg,#c6a1ed,#e8b5df);color:#21152c;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:0 8px 28px #bd8be533;transition:transform .2s,box-shadow .2s}.btn:hover{transform:translateY(-2px);box-shadow:0 12px 34px #bd8be555}.btn.secondary{background:#ffffff0b;border:1px solid #ffffff24;color:#eadcf5;box-shadow:none}.center{text-align:center;margin-top:27px}.section-title{text-align:center;font-size:clamp(2.3rem,6vw,4rem);margin:13px 0;color:#f6eafa}.section-sub{text-align:center;color:var(--muted);line-height:1.7;margin:0 auto 28px;max-width:500px}
-    .music-card{max-width:650px;margin:0 auto;padding:18px}.spotify-frame{width:100%;height:352px;border:0;border-radius:14px;background:#171321}.music-note{text-align:center;color:#cbb9dc;font-size:.83rem;line-height:1.7;margin:18px auto 0;max-width:480px}.placeholder{border:1px dashed #c9a9f455;border-radius:16px;padding:25px;text-align:center;color:#cdbddd;background:#ffffff05}.placeholder strong{display:block;color:#f0dff5;margin-bottom:7px}
-    .gift-box{max-width:650px;margin:0 auto;text-align:center}.gift-art{width:170px;height:145px;margin:8px auto 25px;position:relative;cursor:pointer;filter:drop-shadow(0 14px 25px #bd8be533);transition:transform .3s}.gift-art:hover{transform:translateY(-5px) rotate(-2deg)}.gift-base{position:absolute;bottom:0;left:20px;width:130px;height:92px;border-radius:8px 8px 15px 15px;background:linear-gradient(110deg,#7753a4,#b58bd9);border:1px solid #e6c7ff66}.gift-lid{position:absolute;top:35px;left:12px;width:146px;height:29px;border-radius:7px;background:linear-gradient(110deg,#b78bdc,#e6b9e8);z-index:2}.ribbon-v{position:absolute;left:75px;top:35px;width:21px;height:92px;background:#f5c8e8;z-index:3}.bow{position:absolute;top:8px;left:62px;width:55px;height:35px;border:9px solid #f1c2e8;border-radius:80% 10% 80% 10%;transform:rotate(22deg);z-index:4}.bow:after{content:'';position:absolute;width:55px;height:35px;border:9px solid #f1c2e8;border-radius:10% 80% 10% 80%;left:20px;top:-13px;transform:rotate(-45deg)}
-    .game-reveal{display:none;margin:25px auto 0;max-width:470px;animation:arrive .8s both}.game-reveal.show{display:block}.game-cover{width:min(100%,300px);aspect-ratio:16/9;object-fit:cover;border-radius:13px;border:1px solid #ffffff25;background:#2a2236;box-shadow:0 18px 50px #0007}.game-name{font-family:'Playfair Display',serif;font-size:1.8rem;margin:16px 0 7px}.library-tag{display:inline-block;padding:7px 12px;border-radius:99px;background:#8c6ab52b;border:1px solid #c9a9f455;color:#e5cef9;font-size:.68rem;letter-spacing:.13em}.game-copy{color:#c9bbd8;line-height:1.8;font-size:.9rem}.footer{text-align:center;color:#766b85;font-size:.72rem;letter-spacing:.08em;margin-top:50px}.hidden{display:none!important}
-    @media(max-width:600px){main{padding-top:20px}.topline{font-size:.62rem}.progress{margin:23px 0}.progress span{width:43px}.orb-scene{height:160px}.card{border-radius:20px}.letter-card h2{font-size:1.55rem}.spotify-frame{height:352px}}
-  </style>
-</head>
-<body>
-  <div id="stars"></div><div class="cursor-glow" id="glow"></div>
-  <main>
-    <div class="topline"><span>A LITTLE SOMETHING FOR YOU</span><span class="tiny-heart">♡</span></div>
-    <div class="progress" aria-label="Progreso de sorpresas"><span class="active" id="p1"></span><span id="p2"></span><span id="p3"></span></div>
+<html lang="es"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0714">
+<title>ZAPALLO QUEST · LV. 21</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Press+Start+2P&display=swap');
+:root{--bg:#0b0714;--violet:#8b5cf6;--lav:#c4b5fd;--pink:#f9a8d4;--gold:#f6d365;--px:'Press Start 2P',monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(circle at 20% 10%,#3b1c6b 0,transparent 45%),radial-gradient(circle at 90% 80%,#4a1d52 0,transparent 40%),var(--bg) fixed;color:#f5f0ff;font:400 17px/1.7 Outfit,system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:60}
+#stars{position:fixed;inset:0;pointer-events:none}
+#stars i{position:absolute;width:3px;height:3px;background:#fff;animation:tw 3s infinite}
+@keyframes tw{50%{opacity:.15}}
+header{position:sticky;top:0;z-index:20;background:#0b0714e6;padding:10px 16px;font:9px var(--px);color:var(--lav)}
+header div{display:flex;justify-content:space-between;max-width:760px;margin:auto}
+.bar{height:8px;max-width:760px;margin:8px auto 0;background:#ffffff1a;border-radius:9px;overflow:hidden}
+.bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--violet),var(--pink),var(--gold));transition:width .6s}
+main{position:relative;max-width:760px;margin:auto;padding:32px 18px 130px;text-align:center}
+section{display:none}section.on{display:block;animation:in .7s both}
+section.out{animation:out .3s both}
+@keyframes in{from{opacity:0;transform:translateY(24px)}}
+@keyframes out{to{opacity:0;transform:translateY(-18px)}}
+h1{font:800 clamp(2.4rem,11vw,4.8rem)/1.05 Outfit,sans-serif;background:linear-gradient(90deg,var(--lav),var(--pink),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px #8b5cf688)}
+h2{font-size:clamp(1.6rem,7vw,2.5rem);line-height:1.2;margin:8px 0 16px}
+.tag{font:9px var(--px);color:var(--gold);letter-spacing:1px}
+.card{background:#ffffff0d;border:1px solid #c4b5fd44;border-radius:22px;padding:22px;margin:18px 0;box-shadow:0 0 30px #8b5cf626;backdrop-filter:blur(6px)}
+.card p{margin-bottom:14px}.card p:last-child{margin:0}
+.btn{font:800 1rem Outfit,sans-serif;border:0;border-radius:99px;padding:15px 28px;margin:10px 6px;cursor:pointer;color:#1a0b2e;background:linear-gradient(110deg,var(--lav),var(--pink));box-shadow:0 0 22px #f9a8d455;text-decoration:none;display:inline-block;transition:.2s}
+.btn:hover{transform:translateY(-3px) scale(1.03)}.btn:active{transform:scale(.96)}
+.btn.alt{background:transparent;color:var(--lav);border:1px solid var(--lav);box-shadow:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.portal{width:230px;height:230px;margin:22px auto;position:relative;display:grid;place-items:center}
+.portal:before{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--violet),var(--pink),var(--gold),var(--violet));animation:spin 8s linear infinite;box-shadow:0 0 60px var(--violet)}
+.portal:after{content:'';position:absolute;inset:9px;border-radius:50%;background:radial-gradient(#3b1c6b,#0b0714)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.num{position:relative;z-index:1;font:800 7rem/1 Outfit,sans-serif;color:var(--gold);text-shadow:0 0 28px #f6d365}
+.badge{display:inline-block;border:2px solid var(--gold);color:var(--gold);padding:10px 14px;font:10px/1.6 var(--px);border-radius:8px;margin:8px;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-7px)}}
+.letter{text-align:left;border-color:var(--pink)}.letter[hidden]{display:none}
+.letter:not([hidden]){animation:open .9s both;transform-origin:top}
+@keyframes open{from{opacity:0;transform:perspective(800px) rotateX(-80deg)}}
+.sign{text-align:right;color:var(--pink);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:20px 0}
+.mem{margin:0;color:inherit;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;transition:.25s}
+.mem:hover{transform:translateY(-6px) rotate(-1deg);border-color:var(--pink);box-shadow:0 0 30px #f9a8d455}
+.mem em{font-size:.8rem;color:var(--lav)}.ico{font-size:2.4rem}
+.more{display:none;margin-top:12px}.more i{display:block;color:var(--gold);font-size:.85rem;margin-bottom:8px}
+.mem.open{border-color:var(--gold)}.mem.open .more{display:block;animation:in .4s}.mem.open em{display:none}
+.ach{display:flex;gap:16px;text-align:left;margin:12px 0}.ach h3{font-size:1.05rem;color:var(--gold)}.ach small{color:var(--lav)}.ach:hover{border-color:var(--gold)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stats div{background:#0004;border-radius:12px;padding:10px}.stats b{display:block;font:16px/2 var(--px);color:var(--pink)}
+.quest{text-align:left;border-left:4px dashed var(--gold)}
+.path{font-size:1.5rem;letter-spacing:8px}
+.chest{font-size:7rem;line-height:1.3;filter:drop-shadow(0 0 30px var(--gold));animation:float 2.5s ease-in-out infinite}
+#overlay{position:fixed;inset:0;z-index:50;background:#000;display:grid;place-items:center;opacity:0;visibility:hidden;transition:opacity 1.2s,visibility 1.2s}
+#overlay.on{opacity:1;visibility:visible}
+#stage{font-size:8rem;font-weight:800;color:var(--gold);text-shadow:0 0 50px var(--gold);text-align:center}
+#stage span{display:block;animation:pop .9s both}
+@keyframes pop{from{transform:scale(.2);opacity:0}60%{transform:scale(1.25);opacity:1}}
+.shake{animation:shake .25s 6!important}@keyframes shake{25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}
+#flash{position:fixed;inset:0;z-index:55;background:radial-gradient(#fff,#f6d365);pointer-events:none;opacity:0}
+#flash.go{animation:flash 1.4s ease-out}@keyframes flash{15%{opacity:1}}
+.epic{font-size:clamp(2.6rem,13vw,5.2rem);font-weight:800;color:var(--gold);text-shadow:0 4px 0 #8a5a12,0 0 40px #f6d365;animation:pop 1.2s both}
+.gold-label{font:11px/2 var(--px);color:var(--pink)}.gold{border-color:var(--gold)}.map{font-size:2rem;letter-spacing:6px}
+.sea{height:70px;border-radius:16px;background:linear-gradient(transparent 55%,#2563eb88);position:relative;overflow:hidden}
+.ship{position:absolute;font-size:2.6rem;bottom:8px;animation:sail 9s linear infinite}@keyframes sail{from{left:-12%}to{left:105%}}
+#pet{position:fixed;right:12px;bottom:12px;z-index:30;background:none;border:0;cursor:pointer;width:68px;animation:float 3s ease-in-out infinite}
+#pet svg{width:100%;display:block}
+#say{position:fixed;right:12px;bottom:92px;z-index:30;max-width:230px;background:#fff;color:#241236;padding:10px 14px;border-radius:14px 14px 2px 14px;font-size:.9rem;line-height:1.4}
+#say:empty{display:none}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="stars" aria-hidden="true"></div>
+<header><div><span>ZAPALLO / LV. 21</span><span id="step">INICIO</span></div><div class="bar" role="progressbar" aria-label="Progreso" aria-valuemin="0" aria-valuemax="100"><span id="prog"></span></div></header>
+<main>
+<section class="on">
+<p class="tag">UNA NUEVA PARTIDA</p><h1>ZAPALLO QUEST</h1><h2>Feliz cumpleaños, Zapallo.</h2>
+<div class="portal"><span class="num">21</span></div>
+<div class="badge">LEVEL 21</div>
+<div class="card"><h3>¡21 AÑOS DESBLOQUEADOS!</h3><p>Nueva edad, nuevas aventuras y más experiencia acumulada.</p><p class="tag">LEVEL UP COMPLETADO.</p></div>
+<p>Una nueva aventura está por comenzar. Hay recuerdos que desbloquear, logros que reconocer y una recompensa que no puedes dejar pendiente.</p>
+<button class="btn next">INICIAR AVENTURA ↗</button>
+</section>
 
-    <section class="screen active" id="intro">
-      <div class="hero">
-        <div class="eyebrow">A tiny birthday universe · just for you</div>
-        <h1>Feliz cumpleaños,<br><em>zapallo</em> ♡</h1>
-        <p class="subtitle">Hoy tienes unas pequeñas sorpresas esperándote.<br>No es mucho, pero cada parte está hecha con cariño.</p>
-        <div class="orb-scene"><div class="orbit"></div><div class="moon"></div></div>
-        <button class="btn" onclick="goTo('letter',2)">Comenzar la sorpresa <span>✦</span></button>
-      </div>
-    </section>
+<section>
+<p class="tag">MISIÓN 01</p><h2>UN MENSAJE DEL NPC ♡</h2>
+<button class="btn" id="env">💌 ABRIR CARTA</button>
+<div class="card letter" id="letter" hidden>
+<p>Feliz cumpleaños, zapallo.</p>
+<p>Espero que la pases lindo hoy y que sigas esforzándote cada día por mejorar y salir adelante. No te quedes estancado; recuerda que siempre hay una salida para todo.</p>
+<p>Y quiero que sepas que también estoy para apoyarte cuando lo necesites, así como tú me apoyas a mí. Espero que te gusten tus regalos, moquillento. JAJA.</p>
+<p>Te quiero. ♡</p><p class="sign">— Angela</p></div>
+<div><button class="btn alt prev">← ATRÁS</button><button class="btn next">SIGUIENTE ➜</button></div>
+</section>
 
-    <section class="screen" id="letter">
-      <div class="hero"><div class="eyebrow">01 · a little letter</div><h1 class="section-title">Antes que nada...</h1><p class="section-sub">Quería dejarte unas palabritas antes de que descubras lo demás.</p></div>
-      <article class="card letter-card">
-        <div class="letter-top"><span>✉ una pequeña carta</span><span>♡ 08.12</span></div>
-        <h2>Feliz cumpleaños, zapallo.</h2>
-        <p>Espero que la pases lindo hoy y que sigas esforzándote cada día por mejorar y salir adelante. No te quedes ahí estancado; siempre hay una salida para todo, incluso cuando las cosas se ponen difíciles.</p>
-        <p>Y recuerda que también estoy para apoyarte si lo necesitas, así como tú me apoyas a mí. Espero que te gusten tus regalos, moquillento. JAJA.</p>
-        <p>Te quiero. ♡</p>
-        <div class="divider"></div><div class="signature">Con cariño, Angela ♡</div>
-      </article>
-      <div class="center"><button class="btn" onclick="goTo('playlist',3)">Tengo algo más para ti →</button></div>
-    </section>
+<section>
+<p class="tag">MISIÓN 02</p><h2>MEMORIES UNLOCKED</h2><p>Algunas partidas se terminan; los buenos recuerdos se quedan.</p>
+<div class="grid"><button class="card mem" aria-expanded="false"><span class="ico">🌀</span><b>PORTAL 2</b><em>Toca para abrir</em><span class="more"><i>Muchas partidas en llamada · Aventura cooperativa COMPLETADA ✔</i>¡Sobrevivimos a las cámaras! Trabajo en equipo: aprobado. Paciencia: puesta a prueba. JAJA.</span></button><button class="card mem" aria-expanded="false"><span class="ico">🎯</span><b>VALORANT</b><em>Toca para abrir</em><span class="more">Registro de momentos: muchas risas, tensión y probablemente algún que otro grito.</span></button><button class="card mem" aria-expanded="false"><span class="ico">🧩</span><b>IT TAKES TWO</b><em>Toca para abrir</em><span class="more">Porque algunas aventuras se disfrutan más cuando se comparten.</span></button><button class="card mem" aria-expanded="false"><span class="ico">🥚</span><b>ROBLOX</b><em>Toca para abrir</em><span class="more">Cantidad de huevos recolectados: información clasificada. Sospechamos que fueron demasiados.</span></button><button class="card mem" aria-expanded="false"><span class="ico">✨</span><b>OTRAS AVENTURAS</b><em>Toca para abrir</em><span class="more">Todos los demás juegos y momentos que no caben aquí, pero igual cuentan.</span></button></div>
+<button class="btn alt prev">← ATRÁS</button><button class="btn next">SIGUIENTE ➜</button>
+</section>
 
-    <section class="screen" id="playlist">
-      <div class="hero"><div class="eyebrow">02 · press play</div><h1 class="section-title">A playlist for you ♫</h1><p class="section-sub">Unas canciones para acompañar tu día. Tal vez alguna te guste, tal vez alguna te recuerde a algo. Espero que disfrutes escuchándolas.</p></div>
-      <div class="card music-card">
-        <div class="placeholder"><strong>♫ Una playlist para ti</strong>Te dejo una pequeña selección de canciones. Espero que te guste.<br><a href="https://open.spotify.com/playlist/32YnbSoAMXidaaV1EBfOUB?si=dfd3deb631af4eaf" target="_blank" rel="noopener" style="display:inline-block;margin-top:14px;color:#f0b9df">Escuchar playlist en Spotify ↗</a></div>
-      </div>
-      <p class="music-note">Puedes tomarte tu tiempo aquí. La última sorpresa no se irá a ningún lado. ♡</p>
-      <div class="center"><button class="btn" onclick="goTo('gift',4)">Y ahora… tu regalo final ✦</button></div>
-    </section>
+<section>
+<p class="tag">MISIÓN 03</p><h2>BANDA SONORA DE ESTA AVENTURA</h2>
+<div class="card"><div class="chest">🎧</div><p>Toda aventura necesita una buena banda sonora. Preparé algo para que lo escuches cuando quieras.</p>
+<a class="btn" href="https://open.spotify.com/playlist/32YnbSoAMXidaaV1EBfOUB?si=dfd3deb631af4eaf" target="_blank" rel="noopener">▶ ABRIR EN SPOTIFY</a></div>
+<button class="btn alt prev">← ATRÁS</button><button class="btn next">SIGUIENTE ➜</button>
+</section>
 
-    <section class="screen" id="gift">
-      <div class="hero"><div class="eyebrow">03 · the final surprise</div><h1 class="section-title">One last thing...</h1><p class="section-sub">Porque un cumpleaños merece algo más que palabras.<br>Hay una pequeña aventura esperándote.</p></div>
-      <div class="card gift-box">
-        <div class="gift-art" id="giftArt" role="button" tabindex="0" aria-label="Abrir regalo" onclick="revealGift()" onkeydown="if(event.key==='Enter'||event.key===' ')revealGift()"><div class="gift-base"></div><div class="ribbon-v"></div><div class="gift-lid"></div><div class="bow"></div></div>
-        <div style="color:#d9c6eb;font-size:.88rem">Toca la cajita para abrir tu regalo</div>
-        <div class="game-reveal" id="gameReveal">
-          <img class="game-cover" id="gameCover" src="" alt="Portada del videojuego" onerror="this.style.display='none'" />
-          <div class="game-name" id="gameName">Tu nuevo juego ♡</div>
-          <span class="library-tag">✦ ADDED TO YOUR LIBRARY ✦</span>
-          <p class="game-copy">¡Tu próxima aventura te está esperando! Espero que disfrutes muchísimo este viaje con los Sombrero de Paja. Feliz cumpleaños, zapallo. ♡</p>
-          <a href="https://store.steampowered.com/app/814000/ONE_PIECE_ODYSSEY/?l=spanish" target="_blank" rel="noopener" style="display:inline-block;margin-top:12px;color:#d9b8f4">Ver ONE PIECE ODYSSEY en Steam ↗</a>
-        </div>
-      </div>
-      <div class="center"><button class="btn secondary" onclick="goTo('intro',1)">Volver al inicio ↺</button></div>
-    </section>
-    <div class="footer">MADE WITH ♡ BY ANGELA · FOR ZAPALLO</div>
-  </main>
-  <script>
-    // Estrellitas del fondo
-    const stars=document.getElementById('stars');
-    for(let i=0;i<95;i++){const s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=(Math.random()*4)+'s';s.style.opacity=(.2+Math.random()*.6);s.style.transform=`scale(${.5+Math.random()*1.4})`;stars.appendChild(s)}
-    const glow=document.getElementById('glow');window.addEventListener('mousemove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px'});
-    function goTo(id,n){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');[1,2,3].forEach(i=>document.getElementById('p'+i).classList.toggle('active',i<=n));window.scrollTo({top:0,behavior:'smooth'})}
-    function revealGift(){document.getElementById('giftArt').style.transform='scale(.82) rotate(8deg)';setTimeout(()=>{document.getElementById('giftArt').classList.add('hidden');document.getElementById('gameReveal').classList.add('show')},220)}
-    const GAME_TITLE = 'ONE PIECE ODYSSEY';
-    const GAME_IMAGE = 'https://cdn.akamai.steamstatic.com/steam/apps/814000/header.jpg'; // Imagen oficial de Steam
-    document.getElementById('gameName').textContent=GAME_TITLE;
-    if(GAME_IMAGE)document.getElementById('gameCover').src=GAME_IMAGE;else document.getElementById('gameCover').style.display='none';
-  </script>
-</body>
-</html>
+<section>
+<p class="tag">MISIÓN 04</p><h2>ACHIEVEMENTS UNLOCKED</h2>
+<div class="card"><h3>ZAPALLO / LV. 21</h3><div class="stats">
+<div>Años de experiencia<b>21</b></div><div>Horas de juego<b>∞</b></div><div>Huevos farmeados<b>???</b></div><div>Paciencia gamer<b>MAX</b></div></div>
+<small>*Estadísticas ficticias y humorísticas.</small></div>
+<article class="card ach"><span class="ico">👑</span><div><h3>MAESTRÍA EN LEAGUE OF LEGENDS</h3><small>Ha alcanzado el rango Máster.</small><p>Rango Máster alcanzado. Se reconoce tu habilidad, dedicación y capacidad para soportar ese juego. Llegar a Máster no es cualquier cosa… aunque yo siga sin entender qué le ves. JAJAJA.</p></div></article><article class="card ach"><span class="ico">🖥️</span><div><h3>SETUP UPGRADE</h3><small>Ha comprado un monitor mejor.</small><p>Nueva pantalla conseguida. Porque siempre se puede jugar un poquito más cómodo.</p></div></article><article class="card ach"><span class="ico">🎮</span><div><h3>EVOLUCIÓN GRÁFICA</h3><small>Ha comprado una nueva tarjeta gráfica.</small><p>Gráfica nueva desbloqueada. Más potencia para las próximas aventuras.</p></div></article><article class="card ach"><span class="ico">⚙️</span><div><h3>RENDIMIENTO MEJORADO</h3><small>Hardware actualizado.</small><p>PC en constante evolución. El setup definitivo sigue siendo una misión en progreso.</p></div></article><article class="card ach"><span class="ico">🏆</span><div><h3>JUGADOR CONSTANTE</h3><small>Logro simbólico.</small><p>Por seguir aprendiendo, mejorando y buscando nuevas metas. Este logro no depende de ningún juego.</p></div></article>
+<button class="btn" id="secretBtn">🔒 BONUS SECRET ACHIEVEMENT</button>
+<div class="card gold" id="secret" hidden>🏅 Sobrevivir a las quejas de alguien que odia League of Legends. Recompensa: +100 de paciencia. JAJAJA.</div>
+<div><button class="btn alt prev">← ATRÁS</button><button class="btn next">SIGUIENTE ➜</button></div>
+</section>
+
+<section>
+<p class="tag">MISIÓN 05 · PRINCIPAL</p><h2>CONTINÚA SUBIENDO DE NIVEL</h2><div class="path">⭐·····⭐·····🌀</div>
+<div class="card quest">
+<p>Oye, zapallo, todavía te quedan muchísimas cosas por conseguir.</p>
+<p>Sigue trabajando por lo que quieres, mejorando tu setup, cumpliendo tus metas y desbloqueando nuevas cosas. Pero no te conformes con lo que ya conseguiste; siempre habrá algo más que aprender, algo que mejorar y alguna meta nueva por alcanzar.</p>
+<p>Y si en algún momento te equivocas, tampoco pasa nada. Hasta los mejores jugadores pierden partidas. Lo importante es reconocer cuándo uno se equivoca, aprender de ello y no quedarse repitiendo el mismo error.</p>
+<p>Así que sigue avanzando, a tu ritmo, pero sin rendirte. No olvides disfrutar el camino y seguir siendo esa buena persona que también sabe reconocer sus errores.</p>
+<p>Y recuerda: no necesitas ganar todas las partidas para estar progresando. A veces basta con no abandonar el juego.</p>
+<p>P.D. Descansa también, criatura. No todo se resuelve farmeando experiencia.</p></div>
+<button class="btn alt prev">← ATRÁS</button><button class="btn next">MISIÓN FINAL ➜</button>
+</section>
+
+<section>
+<p class="tag">MISIÓN FINAL</p><h2>¿CREÍSTE QUE ESO ERA TODO?</h2><p>Has llegado al final de la aventura... pero todavía queda algo por descubrir.</p>
+<div class="card gold"><h2>UN TESORO TE ESPERA.</h2><div class="chest">🧰🔒</div>
+<p>No abras esta caja si no estás preparado, futuro Rey de los Piratas.</p><div class="badge">RECOMPENSA LEGENDARIA · NIVEL 21</div></div>
+<button class="btn alt" id="no">NO SOY CURIOSO</button><button class="btn" id="openChest">ABRIR EL TESORO ✦</button>
+<p id="noMsg" role="status"></p><button class="btn alt prev">← ATRÁS</button>
+</section>
+
+<section id="reveal"></section>
+</main>
+<div id="overlay" aria-live="assertive"><div id="stage"></div></div><div id="flash"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="say" role="status"></div>
+<button id="pet" aria-label="Hablar con el zapallito"><svg viewBox="0 0 12 12" shape-rendering="crispEdges"><path fill="#4ade80" d="M6 0h2v1H7v2H5V1h1z"/><path fill="#fb923c" d="M2 3h8v1h1v1h1v5h-1v1h-1v1H2v-1H1v-1H0V5h1V4h1z"/><path fill="#241236" d="M3 6h1v2H3zM8 6h1v2H8zM4 9h4v1H4z"/><path fill="#f9a8d4" d="M1 8h2v1H1zM9 8h2v1H9z"/></svg></button>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const pages=$$('main section'),names=['INICIO','MISIÓN 1/5','MISIÓN 2/5','MISIÓN 3/5','MISIÓN 4/5','MISIÓN 5/5','FINAL','COMPLETADO'];
+let cur=0,busy=false,sayT,party;
+for(let i=0;i<70;i++){const s=document.createElement('i');s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*3}s;background:${i%6?'#fff':'#f6d365'}`;$('#stars').append(s)}
+function show(n){pages[cur].classList.remove('on','out');cur=n;pages[n].classList.add('on');$('#step').textContent=names[n];const p=Math.round(n/(pages.length-1)*100);$('#prog').style.width=p+'%';$('.bar').setAttribute('aria-valuenow',p);$('#say').textContent='';$('#pet').style.right=n%2?'calc(100% - 80px)':'12px';$('#say').style.right=n%2?'auto':'12px';$('#say').style.left=n%2?'12px':'auto';scrollTo(0,0)}
+function go(n){if(busy)return;busy=true;pages[cur].classList.add('out');setTimeout(()=>{show(n);busy=false},calm?0:300)}
+$$('.next').forEach(b=>b.onclick=()=>go(cur+1));
+$$('.prev').forEach(b=>b.onclick=()=>go(cur-1));
+$('#env').onclick=e=>{$('#letter').hidden=false;e.target.hidden=true;burst(innerWidth/2,innerHeight/3,40)};
+$$('.mem').forEach(m=>m.onclick=()=>m.setAttribute('aria-expanded',m.classList.toggle('open')));
+$('#secretBtn').onclick=e=>{$('#secret').hidden=false;e.target.textContent='🔓 LOGRO DESBLOQUEADO';e.target.disabled=true;burst(innerWidth/2,innerHeight*.7,60)};
+const lines=['¿Qué haces aquí? Sigue con la misión.','No olvides reclamar tus recompensas.','El jugador parece tener hambre de experiencia.','¿Ya revisaste todos los secretos?','Este zapallo aprueba tu progreso.','Deja de distraerte y continúa, moquillento.'];
+let last=-1;
+$('#pet').onclick=()=>{let i;do i=Math.floor(Math.random()*lines.length);while(i===last);last=i;$('#say').textContent=lines[i];clearTimeout(sayT);sayT=setTimeout(()=>$('#say').textContent='',3500)};
+$('#no').onclick=()=>$('#noMsg').textContent='Ya, claro. ¿Y si mejor abres el regalo? JAJAJA.';
+const cv=$('#fx'),cx=cv.getContext('2d');let parts=[],running=false;
+function size(){cv.width=innerWidth;cv.height=innerHeight}size();onresize=size;
+function burst(x,y,n){if(calm)return;const c=['#f6d365','#f9a8d4','#c4b5fd','#fff'];for(let i=0;i<n;i++){const a=Math.random()*6.28,v=1+Math.random()*6;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:60+Math.random()*40,c:c[i%4]})}if(!running){running=true;tick()}}
+function tick(){cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(p=>p.l-->0);for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.07;p.vx*=.98;cx.globalAlpha=Math.min(1,p.l/40);cx.fillStyle=p.c;cx.fillRect(p.x,p.y,4,4)}if(parts.length)requestAnimationFrame(tick);else running=false}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const SECRET='PGRpdiBjbGFzcz0ibWFwIj7wn5e677iPIOKakyDwn4yKIPCfkrAg8J+nrTwvZGl2Pgo8cCBjbGFzcz0iZ29sZC1sYWJlbCI+wqFSRUNPTVBFTlNBIERFU0JMT1FVRUFEQSE8L3A+CjxoMiBjbGFzcz0iZXBpYyI+T05FIFBJRUNFPGJyPk9EWVNTRVk8L2gyPgo8ZGl2IGNsYXNzPSJzZWEiPjxzcGFuIGNsYXNzPSJzaGlwIj7im7U8L3NwYW4+PC9kaXY+CjxkaXYgY2xhc3M9ImNhcmQgZ29sZCI+CjxwPlVuYSBudWV2YSBhdmVudHVyYSB0ZSBlc3BlcmEsIGZ1dHVybyBSZXkgZGUgbG9zIFBpcmF0YXMuPC9wPgo8cD5Qb3JxdWUgc8OpIGN1w6FudG8gdGUgZ3VzdGEgT25lIFBpZWNlIHkgcXVlcsOtYSByZWdhbGFydGUgYWxnbyBxdWUgcmVhbG1lbnRlIGRpc2ZydXRhcmFzLiBFc3Blcm8gcXVlIHRlIGd1c3RlIG11Y2jDrXNpbW8geSBxdWUgdGVuZ2FzIHVuYSBhdmVudHVyYSBpbmNyZcOtYmxlLjwvcD4KPHNtYWxsPlR1IHJlZ2FsbyBkZSBTdGVhbSBhcGFyZWNlcsOhIGVuIHR1IGJpYmxpb3RlY2EgY3VhbmRvIHNlIGNhbmplZSBjb3JyZWN0YW1lbnRlIGVuIHR1IGN1ZW50YS4gwqFBIGRpc2ZydXRhcmxvITwvc21hbGw+CjwvZGl2Pgo8ZGl2IGNsYXNzPSJjYXJkIGVuZCI+CjxoMz5GSU4gREUgTEEgTUlTScOTTi4uLiBQRVJPIE5PIERFIExBIEFWRU5UVVJBLjwvaDM+CjxwPkZlbGl6IGN1bXBsZWHDsW9zLCBtb3F1aWxsZW50by4gUXVlIGVzdGUgbnVldm8gYcOxbyB2ZW5nYSBjb24gbXVjaGFzIGNvc2FzIGJ1ZW5hcywgbnVldm9zIGxvZ3JvcyB5IGF2ZW50dXJhcyBxdWUgdmFsZ2FuIGxhIHBlbmEuPC9wPgo8cD5UZSBxdWllcm8uIOKZoTwvcD48cCBjbGFzcz0ic2lnbiI+4oCUIEFuZ2VsYTwvcD4KPC9kaXY+CjxidXR0b24gY2xhc3M9ImJ0biIgaWQ9ImFnYWluIj5WT0xWRVIgQUwgSU5JQ0lPIOKGujwvYnV0dG9uPg==';
+$('#openChest').onclick=async e=>{if(busy)return;busy=true;e.target.disabled=true;const o=$('#overlay'),s=$('#stage');s.innerHTML='<span>🔒</span>';o.classList.add('on');await wait(1400);s.innerHTML='<span class="shake">🧰</span>';await wait(1600);s.innerHTML='<span>🔓✨</span>';await wait(1100);for(const n of [3,2,1]){s.innerHTML=`<span>${n}</span>`;await wait(1000)}
+$('#reveal').innerHTML=new TextDecoder().decode(Uint8Array.from(atob(SECRET),c=>c.charCodeAt(0)));
+$('#flash').classList.add('go');show(pages.length-1);o.classList.remove('on');busy=false;
+const fire=()=>burst(Math.random()*innerWidth,Math.random()*innerHeight*.6,70);fire();fire();fire();party=setInterval(fire,900);setTimeout(()=>clearInterval(party),15000);
+$('#again').onclick=()=>{clearInterval(party);$('#openChest').disabled=false;$('#noMsg').textContent='';go(0)}};
+</script></body></html>
