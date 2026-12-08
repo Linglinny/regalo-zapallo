@@ -82,6 +82,26 @@ h2{font-size:clamp(1.6rem,7vw,2.5rem);line-height:1.2;margin:8px 0 16px}
 #stage{width:100%}#stage .big{width:min(92vw,620px);margin:auto}#stage svg{width:100%;height:auto;aspect-ratio:16/10}#stage .openchest{aspect-ratio:10/9}
 @media(max-width:600px){#pet{width:46px}#say{bottom:68px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+.scene{position:relative;transition:transform .2s ease-out}
+.star{position:absolute;z-index:3;width:54px;height:54px;border:0;border-radius:50%;background:radial-gradient(#fff 0,#f6d365 35%,#f6d36500 70%);color:#a8640a;font-size:30px;cursor:pointer;animation:drift 2.4s ease-in-out infinite alternate}
+@keyframes drift{to{translate:10px -16px;scale:1.15}}
+.star.got{animation:got .5s forwards;pointer-events:none}@keyframes got{to{scale:2.4;opacity:0;rotate:200deg}}
+.btn:disabled.locked{filter:grayscale(1);opacity:.6;cursor:default;transform:none}
+section.on>*{animation:rise .7s cubic-bezier(.2,1.4,.4,1) both}
+section.on>:nth-child(2){animation-delay:.1s}section.on>:nth-child(3){animation-delay:.2s}section.on>:nth-child(4){animation-delay:.3s}section.on>:nth-child(n+5){animation-delay:.4s}
+@keyframes rise{from{opacity:0;transform:translateY(40px) scale(.94)}}
+.letter:not([hidden]) p{animation:rise .8s both}.letter p:nth-child(2){animation-delay:.9s!important}.letter p:nth-child(3){animation-delay:2s!important}.letter p:nth-child(n+4){animation-delay:3s!important}
+.ach{cursor:pointer;transition:.3s}.ach:not(.done) .medal{filter:grayscale(1) brightness(.6);animation:float 2s ease-in-out infinite}
+.ach:not(.done) p,.ach:not(.done) small{display:none}.ach:not(.done) h3:after{content:" 🔒 Toca para desbloquear";display:block;font-size:.8rem;color:var(--lav)}
+.ach.done .medal{animation:flip .8s}@keyframes flip{from{transform:rotateY(540deg) scale(1.5)}}
+#toast{position:fixed;top:62px;left:50%;translate:-50% -200%;visibility:hidden;z-index:45;background:#171030;border:2px solid var(--gold);border-radius:14px;padding:10px 18px;white-space:nowrap;font-weight:600;transition:.4s cubic-bezier(.2,1.5,.4,1)}#toast.on{translate:-50% 0;visibility:visible}
+#travel{position:fixed;inset:0;z-index:40;background:radial-gradient(#34215e,#0b0714);display:none;place-content:center;text-align:center}#travel.on{display:grid;animation:in .25s}
+#road{position:relative;width:min(86vw,520px);height:120px}#road:before{content:"";position:absolute;left:0;right:0;top:78px;border-top:5px dashed #c4b5fd66}
+#road i{position:absolute;top:70px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:#3b2a63;border:3px solid var(--lav)}#road i.d{background:var(--gold);border-color:#fff}
+#walker{position:absolute;top:20px;width:52px;margin-left:-26px;transition:left .9s ease-in-out}#walker svg{width:100%;animation:hop .3s infinite alternate}@keyframes hop{to{transform:translateY(-14px) rotate(8deg)}}
+#mute{position:fixed;right:8px;top:54px;font-size:12px;z-index:35;border:1px solid #c4b5fd66;background:#171030;color:#fff;border-radius:99px;padding:6px 14px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style></head><body>
 <div id="stars" aria-hidden="true"></div>
 <header><div><span>ZAPALLO / LV. 21</span><span id="step">INICIO</span></div><div class="bar" role="progressbar" aria-label="Progreso" aria-valuemin="0" aria-valuemax="100"><span id="prog"></span></div></header>
@@ -124,9 +144,9 @@ h2{font-size:clamp(1.6rem,7vw,2.5rem);line-height:1.2;margin:8px 0 16px}
 <div class="card"><h3>ZAPALLO / LV. 21</h3><div class="stats">
 <div>Años de experiencia<b>21</b></div><div>Horas de juego<b>∞</b></div><div>Huevos farmeados<b>???</b></div><div>Paciencia gamer<b>MAX</b></div></div>
 <small>*Estadísticas ficticias y humorísticas.</small></div>
-<article class="ach"><svg class="medal" viewBox="0 0 100 112" aria-hidden="true"><path d="M50 2 94 26v50L50 110 6 76V26Z" fill="#7c4fc4" stroke="#fde68a" stroke-width="5"/><g fill="#fff8e1"><path d="M30 62 26 34l15 12 9-20 9 20 15-12-4 28Z"/></g></svg><div><h3>MAESTRÍA EN LEAGUE OF LEGENDS</h3><small>✔ DESBLOQUEADO · Rango Máster</small><p>Rango Máster alcanzado. Se reconoce tu habilidad y tu dedicación. Llegar a Máster no es cualquier cosa… aunque yo siga sin entender qué le ves. JAJAJA.</p></div></article><article class="ach"><svg class="medal" viewBox="0 0 100 112" aria-hidden="true"><path d="M50 2 94 26v50L50 110 6 76V26Z" fill="#3f7fa8" stroke="#fde68a" stroke-width="5"/><g fill="#fff8e1"><path d="M27 30h46v32H27zM44 62h12v8h8v5H36v-5h8z"/></g></svg><div><h3>MEJORASTE TU PC</h3><small>✔ DESBLOQUEADO · Nuevo logro</small><p>Tu PC va quedando cada vez mejor. Que la disfrutes mucho en las próximas partidas.</p></div></article><article class="ach"><svg class="medal" viewBox="0 0 100 112" aria-hidden="true"><path d="M50 2 94 26v50L50 110 6 76V26Z" fill="#b0567f" stroke="#fde68a" stroke-width="5"/><g fill="#fff8e1"><path d="m50 24 8 17 19 2-14 13 4 19-17-10-17 10 4-19-14-13 19-2Z"/></g></svg><div><h3>JUGADOR CONSTANTE</h3><small>✔ DESBLOQUEADO · Logro simbólico</small><p>Por seguir aprendiendo, mejorando y buscando nuevas metas. Este logro no depende de ningún juego.</p></div></article>
+<article class="ach"><svg class="medal" viewBox="0 0 100 112" aria-hidden="true"><path d="M50 2 94 26v50L50 110 6 76V26Z" fill="#7c4fc4" stroke="#fde68a" stroke-width="5"/><g fill="#fff8e1"><path d="M30 62 26 34l15 12 9-20 9 20 15-12-4 28Z"/></g></svg><div><h3>MAESTRÍA EN LEAGUE OF LEGENDS</h3><small>✔ DESBLOQUEADO · Rango Máster</small><p>Admiro que hayas llegado a Máster. Yo no juego LoL y no entiendo cómo juegas eso, pero sé que no es nada fácil. JAJA.</p></div></article><article class="ach"><svg class="medal" viewBox="0 0 100 112" aria-hidden="true"><path d="M50 2 94 26v50L50 110 6 76V26Z" fill="#3f7fa8" stroke="#fde68a" stroke-width="5"/><g fill="#fff8e1"><path d="M27 30h46v32H27zM44 62h12v8h8v5H36v-5h8z"/></g></svg><div><h3>MEJORASTE TU PC</h3><small>✔ DESBLOQUEADO · Nuevo logro</small><p>Tu PC va quedando cada vez mejor. Que la disfrutes mucho en las próximas partidas.</p></div></article><article class="ach"><svg class="medal" viewBox="0 0 100 112" aria-hidden="true"><path d="M50 2 94 26v50L50 110 6 76V26Z" fill="#b0567f" stroke="#fde68a" stroke-width="5"/><g fill="#fff8e1"><path d="m50 24 8 17 19 2-14 13 4 19-17-10-17 10 4-19-14-13 19-2Z"/></g></svg><div><h3>JUGADOR CONSTANTE</h3><small>✔ DESBLOQUEADO · Logro simbólico</small><p>Por seguir aprendiendo, mejorando y buscando nuevas metas. Este logro no depende de ningún juego.</p></div></article>
 <button class="btn" id="secretBtn">🔒 BONUS SECRET ACHIEVEMENT</button>
-<div class="card gold" id="secret" hidden>🏅 Sobrevivir a las quejas de alguien que odia League of Legends. Recompensa: +100 de paciencia. JAJAJA.</div>
+<div class="card gold" id="secret" hidden>🏅 Hablarle de League of Legends a alguien que no lo juega. Recompensa: +100 de paciencia. JAJAJA.</div>
 <div><button class="btn alt prev">← ATRÁS</button><button class="btn next">SIGUIENTE ➜</button></div>
 </section>
 
@@ -184,4 +204,30 @@ $('#reveal').innerHTML=new TextDecoder().decode(Uint8Array.from(atob(SECRET),c=>
 $('#flash').classList.add('go');show(pages.length-1);o.classList.remove('on');busy=false;
 const fire=()=>burst(Math.random()*innerWidth,Math.random()*innerHeight*.6,70);fire();fire();fire();party=setInterval(fire,900);setTimeout(()=>clearInterval(party),15000);
 $('#again').onclick=()=>{clearInterval(party);$('#openChest').disabled=false;$('#noMsg').textContent='';go(0)}};
+
+let sound=true,ac;
+function beep(...f){if(!sound)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();f.forEach((n,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.08;o.type='triangle';o.frequency.value=n;g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.2)})}catch(e){}}
+document.body.insertAdjacentHTML('beforeend','<div id="toast" role="status"></div><div id="travel" aria-hidden="true"><p class="tag" id="where"></p><div id="road"></div></div><button id="mute" aria-label="Sonido">🔊</button>');
+$('#mute').onclick=e=>{sound=!sound;e.target.textContent=sound?'🔊':'🔇'};
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
+function lock(btn,label){const original=btn.textContent;btn.disabled=true;btn.classList.add('locked');btn.textContent=label;return{set:t=>btn.textContent=t,open(){btn.disabled=false;btn.classList.remove('locked');btn.textContent=original;beep(523,659,784,1047);toast('✨ ¡Misión completada!')}}}
+// estrellas para avanzar
+[1,3,5].forEach(n=>{const sec=pages[n],sc=sec.querySelector('.scene'),l=lock(sec.querySelector('.next'),'⭐ Recoge las estrellas 0/3');let got=0;
+[[10,18],[76,10],[46,58]].forEach(([x,y],i)=>{const s=document.createElement('button');s.className='star';s.textContent='★';s.setAttribute('aria-label','Recoger estrella');s.style.cssText=`left:${x}%;top:${y}%;animation-delay:-${i*.7}s`;
+s.onclick=()=>{if(s.classList.contains('got'))return;s.classList.add('got');const r=s.getBoundingClientRect();burst(r.x+27,r.y+27,35);beep(660+got*150,990+got*150);if(++got<3)l.set(`⭐ Recoge las estrellas ${got}/3`);else l.open()};sc.append(s)})});
+// recuerdos: abrir 3
+const ml=lock(pages[2].querySelector('.next'),'🎮 Abre 3 recuerdos 0/3'),seen=new Set();
+$$('.mem').forEach(m=>m.addEventListener('click',()=>{beep(440,660);if(seen.has(m))return;seen.add(m);if(seen.size<3)ml.set(`🎮 Abre 3 recuerdos ${seen.size}/3`);else if(seen.size===3)ml.open()}));
+// logros
+const al=lock(pages[4].querySelector('.next'),'🏅 Desbloquea tus logros');
+$$('.ach').forEach(a=>{a.tabIndex=0;a.setAttribute('role','button');const f=()=>{if(a.classList.contains('done'))return;a.classList.add('done');const r=a.querySelector('.medal').getBoundingClientRect();burst(r.x+39,r.y+39,50);beep(523,784,1047);toast('🏆 Logro desbloqueado');if($$('.ach.done').length===$$('.ach').length)al.open()};a.onclick=f;a.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
+// el zapallito viaja por el mapa
+const road=$('#road');for(let i=0;i<7;i++)road.insertAdjacentHTML('beforeend',`<i style="left:${i/6*100}%"></i>`);road.insertAdjacentHTML('beforeend',`<div id="walker">${$('#pet').innerHTML}</div>`);
+go=n=>{if(busy)return;busy=true;if(calm||n<cur||n===0){show(n);busy=false;return}
+const w=$('#walker');w.style.transition='none';w.style.left=(n-1)/6*100+'%';$('#where').textContent=n<6?`VIAJANDO A LA MISIÓN ${n}`:'LLEGANDO AL TESORO';$$('#road i').forEach((d,i)=>d.classList.toggle('d',i<n));$('#travel').classList.add('on');w.offsetWidth;w.style.transition='';w.style.left=n/6*100+'%';beep(392,494,587);
+setTimeout(()=>{show(n);$('#travel').classList.remove('on');busy=false},1250)};
+// profundidad y chispas al tocar
+addEventListener('pointermove',e=>{if(calm)return;const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;$$('section.on .scene').forEach(s=>s.style.transform=`perspective(900px) rotateY(${x*7}deg) rotateX(${-y*7}deg)`)});
+addEventListener('pointerdown',e=>burst(e.clientX,e.clientY,10));
+$('#env').addEventListener('click',()=>beep(587,740,880));
 </script></body></html>
